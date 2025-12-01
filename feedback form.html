@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback Form</title>
+  <style>
+    body{font-family:Arial,sans-serif;padding:20px;background:#f3f3f3;}
+    form{max-width:500px;margin:auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+    input, textarea{width:100%;padding:10px;margin:10px 0;border:1px solid #ccc;border-radius:5px;}
+    label{font-weight:600;}
+    .rating label{display:inline-block;margin-right:10px;font-weight:normal;}
+    button{padding:10px 20px;background:#2563eb;color:#fff;border:none;border-radius:5px;cursor:pointer;}
+    button:hover{background:#1e40af;}
+  </style>
+</head>
+<body>
+
+  <h1 style="text-align:center;">Feedback Form</h1>
+
+  <form id="feedbackForm">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" placeholder="Your Name">
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" placeholder="Your Email">
+
+    <label>Rating:</label>
+    <div class="rating">
+      <label><input type="radio" name="rating" value="1"> 1</label>
+      <label><input type="radio" name="rating" value="2"> 2</label>
+      <label><input type="radio" name="rating" value="3"> 3</label>
+      <label><input type="radio" name="rating" value="4"> 4</label>
+      <label><input type="radio" name="rating" value="5"> 5</label>
+    </div>
+
+    <label for="feedback">Feedback:</label>
+    <textarea id="feedback" name="feedback" rows="5" placeholder="Write your feedback here..."></textarea>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    document.getElementById('feedbackForm').addEventListener('submit', function(e){
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const feedback = document.getElementById('feedback').value.trim();
+      const rating = document.querySelector('input[name="rating"]:checked');
+
+      if(!name){ alert('Please enter your name'); return; }
+      if(!email){ alert('Please enter your email'); return; }
+      if(!rating){ alert('Please select a rating'); return; }
+      if(!feedback){ alert('Please write your feedback'); return; }
+
+      alert('Thank you for your feedback!');
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
